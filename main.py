@@ -1,25 +1,12 @@
 from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel
+from database import get_connection, create_table
 
 app = FastAPI()
 
-products = [
-    {
-        "id": 1,
-        "name": "Nike Air Max",
-        "stock": 15
-    },
-    {
-        "id": 2,
-        "name": "Adidas Samba",
-        "stock": 8
-    }
-]
 
-
-class Product(BaseModel):
-    name: str
-    stock: int
+@app.on_event("startup")
+def startup():
+    create_table()
 
 
 @app.get("/")
@@ -32,87 +19,55 @@ def home():
 
 @app.get("/products")
 def get_products():
+
+    connection = get_connection()
+    cursor = connection.cursor()
+
+    cursor.execute(
+        "SELECT id, name, stock FROM products"
+    )
+
+    rows = cursor.fetchall()
+
+    connection.close()
+
+    products = []
+
+    for row in rows:
+        products.append({
+            "id": row[0],
+            "name": row[1],
+            "stock": row[2]
+        })
+
     return {
         "products": products
     }
 
 
-@app.post("/products")
-def create_product(product: Product):
-
-    new_product = {
-        "id": len(products) + 1,
-        "name": product.name,
-        "stock": product.stock
-    }
-
-    products.append(new_product)
-
-    return new_product
-
-
-@app.get("/products/{product_id}")
-def get_product(product_id: int):
-
-    for product in products:
-        if product["id"] == product_id:
-            return product
-
-    raise HTTPException(
-        status_code=404,
-        detail="Product not found"
-    )
-
-
-@app.put("/products/{product_id}")
-def update_product(product_id: int, product: Product):
-
-    for existing_product in products:
-        if existing_product["id"] == product_id:
-
-            existing_product["name"] = product.name
-            existing_product["stock"] = product.stock
-
-            return existing_product
-
-    raise HTTPException(
-        status_code=404,
-        detail="Product not found"
-    )
-
-
-@app.delete("/products/{product_id}")
-def delete_product(product_id: int):
-
-    for product in products:
-        if product["id"] == product_id:
-
-            products.remove(product)
-
-            return {
-                "message": "Product deleted"
-            }
-
-    raise HTTPException(
-        status_code=404,
-        detail="Product not found"
-    )
-
-
 @app.get("/products/{product_id}/availability")
 def check_availability(product_id: int):
 
-    for product in products:
+    connection = get_connection()
+    cursor = connection.cursor()
 
-        if product["id"] == product_id:
-
-            return {
-                "product": product["name"],
-                "available": product["stock"] > 0,
-                "stock": product["stock"]
-            }
-
-    raise HTTPException(
-        status_code=404,
-        detail="Product not found"
+    cursor.execute(
+        "SELECT id, name, stock FROM products WHERE id = ?",
+        (product_id,)
     )
+
+    product = cursor.fetchone()
+
+    connection.close()
+
+    if product is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Product not found"
+        )
+
+    return {
+        "product": product[1],
+        "available": product[2] > 0,
+        "stock": product[2]
+    }
