@@ -65,7 +65,8 @@ def check_in(qr_code: str):
 
         return {
             "status": "pending",
-            "message": "Badge printing is already in progress."
+            "message": "Badge printing is already in progress.",
+            "job_id": print_job_id
         }
 
     cursor.execute("""
@@ -81,6 +82,21 @@ def check_in(qr_code: str):
         attendee_id,
         qr_code
     )
+
+    connection = get_connection()
+    cursor = connection.cursor()
+
+    cursor.execute("""
+        UPDATE attendees
+        SET print_job_id = ?
+        WHERE id = ?
+    """, (
+        job["job_id"],
+        attendee_id
+    ))
+
+    connection.commit()
+    connection.close()
 
     return {
         "status": "pending",
@@ -121,6 +137,14 @@ def print_complete(data: PrintCompletion):
             "message": "Attendee was already confirmed."
         }
 
+    if data.status != "COMPLETED":
+        connection.close()
+
+        raise HTTPException(
+            status_code=400,
+            detail="Print job has not completed."
+        )
+
     cursor.execute("""
         UPDATE attendees
         SET status = 'CHECKED_IN',
@@ -139,4 +163,37 @@ def print_complete(data: PrintCompletion):
         "message": "Badge printing confirmed.",
         "attendee_id": attendee_id,
         "job_id": data.job_id
+    }
+
+
+@app.get("/attendees/{qr_code}")
+def get_attendee_status(qr_code: str):
+
+    connection = get_connection()
+    cursor = connection.cursor()
+
+    cursor.execute("""
+        SELECT id, name, qr_code, status, print_job_id
+        FROM attendees
+        WHERE qr_code = ?
+    """, (qr_code,))
+
+    attendee = cursor.fetchone()
+
+    connection.close()
+
+    if attendee is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Attendee not found"
+        )
+
+    attendee_id, name, qr_code, status, print_job_id = attendee
+
+    return {
+        "attendee_id": attendee_id,
+        "name": name,
+        "qr_code": qr_code,
+        "status": status,
+        "print_job_id": print_job_id
     }
