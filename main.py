@@ -1,7 +1,14 @@
 from fastapi import FastAPI
+from pydantic import BaseModel
 
 app = FastAPI()
 
+products = []
+
+class Product(BaseModel):
+    name: str
+    stock: int
+    
 @app.get("/")
 def home():
     return {
@@ -12,16 +19,11 @@ def home():
 @app.get("/products")
 def get_products():
     return {
-        "products": [
-            {
-                "id": 1,
-                "name": "Nike Air Max",
-                "stock": 15
-            },
-            {
-                "id": 2,
-                "name": "Adidas Samba",
-                "stock": 8
-            }
-        ]
+        
+         "products": products
     }
+
+@app.post("/products")
+def create_product(product: Product):
+    products.append(product)
+    return product
