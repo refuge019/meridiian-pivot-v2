@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Solstice 2026 | Event Check-in
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="/kiosk/styles.css"
+    >
+
+</head>
+
+
+<body>
+
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+
+    <main class="shell">
+
+
+        <!-- =====================================================
+             HEADER
+        ====================================================== -->
+
+        <header class="topbar">
+
+            <div class="brand">
+
+                <div class="brand-mark">
+                    S
+                </div>
+
+                <div>
+
+                    <div class="brand-name">
+                        SOLSTICE
+                    </div>
+
+                    <div class="brand-subtitle">
+                        TECHNOLOGY CONFERENCE
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="live-pill">
+
+                <span></span>
+
+                SYSTEM ONLINE
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =====================================================
+             HERO
+        ====================================================== -->
+
+        <section class="hero">
+
+
+            <div class="eyebrow">
+                WELCOME TO SOLSTICE 2026
+            </div>
+
+
+            <h1>
+
+                Check in.<br>
+
+                <span>
+                    Connect.
+                </span>
+
+                Build the future.
+
+            </h1>
+
+
+            <p class="hero-copy">
+
+                Scan your attendee QR code to prepare your
+                conference badge.
+
+            </p>
+
+
+
+            <!-- =================================================
+                 CHECK-IN CARD
+            ================================================== -->
+
+            <div class="checkin-card">
+
+
+                <div class="card-top">
+
+                    <div>
+
+                        <div
+                            class="card-label"
+                            id="cardLabel"
+                        >
+                            ATTENDEE CHECK-IN
+                        </div>
+
+
+                        <div
+                            class="card-title"
+                            id="cardTitle"
+                        >
+                            Enter your QR code
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        class="step-badge"
+                        id="stepBadge"
+                    >
+                        01
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     CHECK-IN FORM
+                ================================================== -->
+
+                <form id="checkinForm">
+
+                    <label for="qrCode">
+                        QR CODE
+                    </label>
+
+
+                    <div class="input-row">
+
+                        <input
+                            id="qrCode"
+                            name="qrCode"
+                            placeholder="e.g. QR004 or SOL-A7K92F"
+                            autocomplete="off"
+                            required
+                        >
+
+
+                        <button
+                            type="submit"
+                            id="checkinButton"
+                        >
+                            Check in →
+                        </button>
+
+                    </div>
+
+                </form>
+
+
+
+                <!-- =================================================
+                     REGISTRATION LINK
+                ================================================== -->
+
+                <div
+                    class="register-prompt"
+                    id="registerPrompt"
+                >
+
+                    <span>
+                        New to Solstice?
+                    </span>
+
+                    <button
+                        type="button"
+                        class="text-button"
+                        id="showRegisterButton"
+                    >
+                        Register here →
+                    </button>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     REGISTRATION FORM
+                ================================================== -->
+
+                <form
+                    id="registrationForm"
+                    class="hidden"
+                >
+
+                    <label for="registrationName">
+                        FULL NAME
+                    </label>
+
+
+                    <input
+                        id="registrationName"
+                        name="name"
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                        required
+                    >
+
+
+                    <button
+                        type="submit"
+                        class="primary-action"
+                        id="registerButton"
+                    >
+                        Register & Continue →
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="secondary-action"
+                        id="backToCheckinButton"
+                    >
+                        ← Back to check-in
+                    </button>
+
+                </form>
+
+
+
+                <!-- =================================================
+                     REGISTRATION SUCCESS
+                ================================================== -->
+
+                <div
+                    id="registrationSuccess"
+                    class="registration-success hidden"
+                >
+
+                    <div class="success-mark">
+                        ✓
+                    </div>
+
+
+                    <div class="card-label">
+                        REGISTRATION SUCCESSFUL
+                    </div>
+
+
+                    <div
+                        class="registration-welcome"
+                        id="registrationWelcome"
+                    >
+                        Welcome.
+                    </div>
+
+
+                    <div class="qr-display">
+
+                        <span>
+                            YOUR QR CODE
+                        </span>
+
+                        <strong
+                            id="registeredQrCode"
+                        >
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <p class="registration-message">
+
+                        Your registration is complete.
+                        Continue to check-in to prepare
+                        your conference badge.
+
+                    </p>
+
+
+                    <button
+                        type="button"
+                        class="primary-action"
+                        id="continueCheckinButton"
+                    >
+                        Continue to check-in →
+                    </button>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     STATUS PANEL
+                ================================================== -->
+
+                <div
+                    class="status-panel hidden"
+                    id="statusPanel"
+                >
+
+                    <div
+                        class="status-icon"
+                        id="statusIcon"
+                    >
+                        ◌
+                    </div>
+
+
+                    <div>
+
+                        <div
+                            class="status-kicker"
+                            id="statusKicker"
+                        >
+                            PRINT REQUEST
+                        </div>
+
+
+                        <div
+                            class="status-title"
+                            id="statusTitle"
+                        >
+                            Preparing your badge…
+                        </div>
+
+
+                        <div
+                            class="status-message"
+                            id="statusMessage"
+                        >
+                            Your check-in request has been received.
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     PROGRESS
+                ================================================== -->
+
+                <div
+                    class="progress hidden"
+                    id="progress"
+                >
+
+                    <div class="progress-track">
+
+                        <div
+                            class="progress-fill"
+                            id="progressFill"
+                        ></div>
+
+                    </div>
+
+
+                    <div class="progress-labels">
+
+                        <span>
+                            REQUEST
+                        </span>
+
+                        <span>
+                            PRINT
+                        </span>
+
+                        <span>
+                            CONFIRM
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     ATTENDEE DETAILS
+                ================================================== -->
+
+                <div
+                    class="attendee hidden"
+                    id="attendeeBox"
+                >
+
+                    <div>
+
+                        <span>
+                            ATTENDEE
+                        </span>
+
+                        <strong id="attendeeName">
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            JOB ID
+                        </span>
+
+                        <strong
+                            class="mono"
+                            id="jobId"
+                        >
+                            —
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =====================================================
+                 RESET
+            ====================================================== -->
+
+            <button
+                class="reset-button hidden"
+                id="resetButton"
+            >
+                Start another check-in
+            </button>
+
+
+        </section>
+
+
+
+        <!-- =====================================================
+             FOOTER
+        ====================================================== -->
+
+        <footer>
+
+            <span>
+                © 2026 SOLSTICE EVENTS CO.
+            </span>
+
+
+            <span>
+
+                ASYNC CHECK-IN MVP
+
+                <i></i>
+
+            </span>
+
+        </footer>
+
+
+    </main>
+
+
+    <script src="/kiosk/app.js"></script>
+
+</body>
+
+</html>
